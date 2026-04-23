@@ -32,10 +32,11 @@ class AuthState {
   }
 }
 
-class AuthNotifier extends StateNotifier<AuthState> {
-  final AuthService _authService;
+class AuthNotifier extends Notifier<AuthState> {
+  @override
+  AuthState build() => const AuthState();
 
-  AuthNotifier(this._authService) : super(const AuthState());
+  AuthService get _authService => ref.read(authServiceProvider);
 
   Future<void> init() async {
     final token = await TokenManager.getAccessToken();
@@ -108,24 +109,17 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
   Future<void> upgradeToGuide() async {
     if (state.user == null) return;
-    // We'll call users service to update role - stub for now
+    final u = state.user!;
     state = state.copyWith(
       user: UserDto(
-        id: state.user!.id,
-        email: state.user!.email,
-        username: state.user!.username,
-        firstName: state.user!.firstName,
-        lastName: state.user!.lastName,
-        bio: state.user!.bio,
-        avatarUrl: state.user!.avatarUrl,
-        phoneNumber: state.user!.phoneNumber,
-        role: 'guide',
-        gender: state.user!.gender,
-        preferredLanguage: state.user!.preferredLanguage,
-        preferredTheme: state.user!.preferredTheme,
-        isEmailVerified: state.user!.isEmailVerified,
-        createdAt: state.user!.createdAt,
-        interests: state.user!.interests,
+        id: u.id, email: u.email, username: u.username,
+        firstName: u.firstName, lastName: u.lastName,
+        bio: u.bio, avatarUrl: u.avatarUrl, phoneNumber: u.phoneNumber,
+        role: 'guide', gender: u.gender,
+        preferredLanguage: u.preferredLanguage,
+        preferredTheme: u.preferredTheme,
+        isEmailVerified: u.isEmailVerified,
+        createdAt: u.createdAt, interests: u.interests,
       ),
     );
   }
@@ -141,6 +135,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
 // Providers
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
 
-final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
-  return AuthNotifier(ref.read(authServiceProvider));
+final authProvider = NotifierProvider<AuthNotifier, AuthState>(() {
+  return AuthNotifier();
 });

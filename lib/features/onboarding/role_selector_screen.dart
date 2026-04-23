@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../auth/providers/auth_provider.dart';
+import '../auth/providers/auth_provider.dart';
 
 class RoleSelectorScreen extends ConsumerStatefulWidget {
   const RoleSelectorScreen({super.key});
@@ -50,7 +50,7 @@ class _RoleSelectorScreenState extends ConsumerState<RoleSelectorScreen> {
                     Text('Choose how you want to use CampingBuddy', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6))),
                     const SizedBox(height: 40),
                     _RoleCard(
-                      icon: Icons.camping,
+                      icon: Icons.nature_people,
                       title: 'Camper',
                       description: 'Discover and join outdoor tours, connect with other adventurers.',
                       selected: _selectedRole == 'camper',

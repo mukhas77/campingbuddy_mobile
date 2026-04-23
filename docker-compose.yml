@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: campingbuddy_web:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # If you want to mount local assets for rapid iteration, uncomment:
+    # volumes:
+    #   - ./build/web:/usr/share/nginx/html:ro
